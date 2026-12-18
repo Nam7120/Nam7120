@@ -11,39 +11,41 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-email-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/chip-email-light.svg">
-      <img alt="Email nam7120.dev@gmail.com" src="./assets/chip-email-dark.svg" height="32">
+      <img alt="Email nam7120.dev@gmail.com" src="./assets/chip-email-dark.svg" height="36">
     </picture>
   </a>&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-discord-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/chip-discord-light.svg">
-    <img alt="Discord Early Era" src="./assets/chip-discord-dark.svg" height="32">
+    <img alt="Discord Early Era" src="./assets/chip-discord-dark.svg" height="36">
   </picture>&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-country-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chip-country-light.svg">
-    <img alt="Vietnam · Since 2017" src="./assets/chip-country-dark.svg" height="32">
-  </picture>
+  <a href="https://www.google.com/maps/search/?api=1&query=District+1,+Ho+Chi+Minh+City,+Vietnam">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-country-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/chip-country-light.svg">
+      <img alt="Vietnam · Since 2017 (District 1, Ho Chi Minh City)" src="./assets/chip-country-dark.svg" height="36">
+    </picture>
+  </a>
   <br>
   <a href="https://mempool.space/testnet4/address/tb1q9x7k4m2v8p0r6w3n5z8c2y4h7j9l0s5d3f8a2e">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-btc-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/chip-btc-light.svg">
-      <img alt="BTC Nam" src="./assets/chip-btc-dark.svg" height="32">
+      <img alt="BTC Nam" src="./assets/chip-btc-dark.svg" height="36">
     </picture>
   </a>&nbsp;
   <a href="https://litecoinspace.org/testnet/address/tltc1q4n8v2x6m9p3k7r5w0z2c8y4h6j1l9s3d7f5a">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-ltc-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/chip-ltc-light.svg">
-      <img alt="LTC Nam" src="./assets/chip-ltc-dark.svg" height="32">
+      <img alt="LTC Nam" src="./assets/chip-ltc-dark.svg" height="36">
     </picture>
   </a>&nbsp;
   <a href="https://www.tradingview.com/u/nam7120/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-trading-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/chip-trading-light.svg">
-      <img alt="Trading Nam" src="./assets/chip-trading-dark.svg" height="32">
+      <img alt="Trading Nam" src="./assets/chip-trading-dark.svg" height="36">
     </picture>
   </a>
 </p>

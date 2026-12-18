@@ -79,26 +79,14 @@ LUCIDE_ICONS = {
         '<rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/>'
         '<path d="M3 3v16a2 2 0 0 0 2 2h16"/>'
     ),
-}
-
-# Authentic monochrome filled brand marks (Simple Icons, 24x24 viewBox)
-BRAND_ICONS = {
     "bitcoin": (
-        '<path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 '
-        '1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-'
-        '.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-'
-        '1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.'
-        '63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.'
-        '93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 '
-        '3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-'
-        '.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.'
-        '55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/>'
+        '<path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047'
+        'm5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893'
+        '-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/>'
     ),
     "litecoin": (
-        '<path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-'
-        '2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-'
-        '.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 '
-        '2.4219-8.1798a.4557.4557 0 01.4375-.334Z"/>'
+        '<path d="M11.5 4.5 7.5 19.5h10"/>'
+        '<path d="M6 13.5 15 10.5"/>'
     ),
 }
 
@@ -231,9 +219,9 @@ RUNTIME_ROWS = [
 ]
 
 CHIPS = [
-    ("chip-email", "mail", "nam7120.dev@gmail.com", 192, True),
-    ("chip-discord", "radio", "Discord · Early Era", 172, False),
-    ("chip-country", "map-pin", "Vietnam · Since 2017", 180, False),
+    ("chip-email", "mail", "nam7120.dev@gmail.com", 204, True),
+    ("chip-discord", "radio", "Discord · Early Era", 184, False),
+    ("chip-country", "map-pin", "Vietnam · Since 2017", 192, False),
 ]
 
 
@@ -625,64 +613,71 @@ def build_stack(theme_name: str, font_css: str) -> str:
 '''
 
 
-def brand_icon_svg(name: str, x: float, y: float, size: float, fill: str) -> str:
-    scale = size / 24.0
-    return f'<g transform="translate({x},{y}) scale({scale:.4f})" fill="{fill}">{BRAND_ICONS[name]}</g>'
-
-
 def build_market_chip(theme_name: str, font_css: str, kind: str) -> str:
-    """Build a restrained, CSS-animated market telemetry chip (BTC Nam / LTC Nam / Trading Nam)."""
+    """Build a razor-sharp 36px chip with native SVG SMIL animations (works reliably on GitHub & Windows)."""
     t = THEMES[theme_name]
-    h = 32
+    h = 36
     if kind == "btc":
-        w, label, color, delay = 148, "BTC Nam", t["mkt_btc"], "0s"
-        icon_markup = brand_icon_svg("bitcoin", 11, 9, 14, color)
-        # Micro-sparkline on right (x=96..134)
-        spark_d = "M96 20 L103 18 L108 21 L115 14 L121 16 L128 11 L134 12"
+        w, label, color, begin = 168, "BTC Nam", t["mkt_btc"], "0s"
+        icon_markup = icon_svg("bitcoin", 11, 9, 18, color, 1.75)
+        spark_d = "M104 24 L112 21 L120 24 L128 15 L136 18 L144 11 L152 13"
+        end_x, end_y = 152, 13
         viz_markup = f'''
-  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="spark" d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="dot" cx="134" cy="12" r="2" fill="{color}"/>'''
+  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="76" stroke-dashoffset="76">
+    <animate attributeName="stroke-dashoffset" values="76;0;0;76" keyTimes="0;0.52;0.84;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </path>
+  <circle r="2.2" fill="{color}">
+    <animateMotion path="{spark_d}" dur="3.4s" begin="{begin}" keyPoints="0;1;1" keyTimes="0;0.52;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{end_x}" cy="{end_y}" r="2" fill="none" stroke="{color}" stroke-width="1.1">
+    <animate attributeName="r" values="2;6.5;2" keyTimes="0;0.45;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.55;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </circle>'''
     elif kind == "ltc":
-        w, label, color, delay = 148, "LTC Nam", t["mkt_ltc"], "1.1s"
-        icon_markup = brand_icon_svg("litecoin", 11, 9, 14, color)
-        spark_d = "M96 19 L102 15 L109 17 L116 15 L122 12 L128 14 L134 11"
+        w, label, color, begin = 168, "LTC Nam", t["mkt_ltc"], "-1.1s"
+        icon_markup = icon_svg("litecoin", 11, 9, 18, color, 1.75)
+        spark_d = "M104 23 L112 18 L120 20 L128 17 L136 13 L144 16 L152 11"
+        end_x, end_y = 152, 11
         viz_markup = f'''
-  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="spark" d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="dot" cx="134" cy="11" r="2" fill="{color}"/>'''
+  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="76" stroke-dashoffset="76">
+    <animate attributeName="stroke-dashoffset" values="76;0;0;76" keyTimes="0;0.52;0.84;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </path>
+  <circle r="2.2" fill="{color}">
+    <animateMotion path="{spark_d}" dur="3.4s" begin="{begin}" keyPoints="0;1;1" keyTimes="0;0.52;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{end_x}" cy="{end_y}" r="2" fill="none" stroke="{color}" stroke-width="1.1">
+    <animate attributeName="r" values="2;6.5;2" keyTimes="0;0.45;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.55;1" dur="3.4s" begin="{begin}" repeatCount="indefinite"/>
+  </circle>'''
     else:
-        w, label, color, delay = 176, "Trading Nam", t["mkt_trade"], "2.2s"
-        icon_markup = icon_svg("chart-candlestick", 11, 9, 14, color, 1.5)
-        # 5 miniature architectural candlesticks on right (x=124..162)
-        viz_markup = f'''
-  <g class="candles" stroke-linecap="round">
-    <g class="c1">
-      <line x1="126" y1="12" x2="126" y2="22" stroke="{t['text_muted']}" stroke-width="1"/>
-      <rect x="124.5" y="14.5" width="3" height="5" rx="0.75" fill="{t['text_muted']}"/>
-    </g>
-    <g class="c2">
-      <line x1="134" y1="10" x2="134" y2="21" stroke="{color}" stroke-width="1"/>
-      <rect x="132.5" y="12.5" width="3" height="6" rx="0.75" fill="{color}"/>
-    </g>
-    <g class="c3">
-      <line x1="142" y1="13" x2="142" y2="22" stroke="{t['text_muted']}" stroke-width="1"/>
-      <rect x="140.5" y="15" width="3" height="4.5" rx="0.75" fill="{t['text_muted']}"/>
-    </g>
-    <g class="c4">
-      <line x1="150" y1="9" x2="150" y2="20" stroke="{color}" stroke-width="1"/>
-      <rect x="148.5" y="11" width="3" height="6.5" rx="0.75" fill="{color}"/>
-    </g>
-    <g class="c5">
-      <line x1="158" y1="8" x2="158" y2="18" stroke="{color}" stroke-width="1"/>
-      <rect x="156.5" y="10" width="3" height="5.5" rx="0.75" fill="{color}"/>
-    </g>
-  </g>'''
+        w, label, color, begin = 196, "Trading Nam", t["mkt_trade"], "-0.6s"
+        icon_markup = icon_svg("chart-candlestick", 11, 9, 18, color, 1.75)
+        # 5 crisp integer-pixel candlesticks with live SMIL height/y animation
+        candles = [
+            (134, 13, 25, "17;14;17", "5;8;5", t["text_muted"], "2.6s", "0s"),
+            (144, 10, 24, "14;11;14", "7;10;7", color, "2.8s", "-0.5s"),
+            (154, 14, 26, "18;15;18", "5;8;5", t["text_muted"], "2.5s", "-1.0s"),
+            (164, 9, 23, "13;10;13", "7;10;7", color, "3.0s", "-1.5s"),
+            (174, 8, 21, "12;9;12", "6;9;6", color, "2.7s", "-2.0s"),
+        ]
+        c_parts = []
+        for cx, wy1, wy2, y_vals, h_vals, c_fill, dur, c_beg in candles:
+            c_parts.append(f'''
+    <line x1="{cx}" y1="{wy1}" x2="{cx}" y2="{wy2}" stroke="{c_fill}" stroke-width="1.2" opacity="0.65"/>
+    <rect x="{cx - 2}" y="14" width="4" height="6" rx="1" fill="{c_fill}">
+      <animate attributeName="y" values="{y_vals}" dur="{dur}" begin="{c_beg}" repeatCount="indefinite"/>
+      <animate attributeName="height" values="{h_vals}" dur="{dur}" begin="{c_beg}" repeatCount="indefinite"/>
+    </rect>''')
+        viz_markup = f'  <g>{"".join(c_parts)}\n  </g>'
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
   <defs>
     <clipPath id="clip-{kind}-{theme_name}">
-      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="5"/>
+      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="6"/>
     </clipPath>
     <linearGradient id="sheen-{kind}-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
@@ -692,55 +687,18 @@ def build_market_chip(theme_name: str, font_css: str, kind: str) -> str:
     <style>
       {font_css}
       .mono {{ font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }}
-      .sheen {{
-        animation: sweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) {delay} infinite;
-      }}
-      .spark {{
-        stroke-dasharray: 56;
-        stroke-dashoffset: 56;
-        animation: draw 4.8s cubic-bezier(0.22, 1, 0.36, 1) {delay} infinite;
-      }}
-      .dot {{
-        animation: pulse 4.8s ease-in-out {delay} infinite;
-      }}
-      .c1 {{ animation: bob 4.2s ease-in-out 0.0s infinite; }}
-      .c2 {{ animation: bob 4.2s ease-in-out 0.5s infinite; }}
-      .c3 {{ animation: bob 4.2s ease-in-out 1.0s infinite; }}
-      .c4 {{ animation: bob 4.2s ease-in-out 1.5s infinite; }}
-      .c5 {{ animation: bob 4.2s ease-in-out 2.0s infinite; }}
-      @keyframes sweep {{
-        0%, 62% {{ transform: translateX(-60px); opacity: 0; }}
-        70% {{ opacity: 1; }}
-        92% {{ transform: translateX({w + 40}px); opacity: 1; }}
-        100% {{ transform: translateX({w + 40}px); opacity: 0; }}
-      }}
-      @keyframes draw {{
-        0% {{ stroke-dashoffset: 56; opacity: 0.25; }}
-        42%, 82% {{ stroke-dashoffset: 0; opacity: 1; }}
-        100% {{ stroke-dashoffset: 0; opacity: 0.35; }}
-      }}
-      @keyframes pulse {{
-        0%, 35% {{ opacity: 0.25; }}
-        50%, 80% {{ opacity: 1; }}
-        100% {{ opacity: 0.25; }}
-      }}
-      @keyframes bob {{
-        0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-1.4px); }}
-      }}
-      @media (prefers-reduced-motion: reduce) {{
-        .sheen, .spark, .dot, .c1, .c2, .c3, .c4, .c5 {{ animation: none; stroke-dashoffset: 0; opacity: 1; }}
-        .sheen {{ opacity: 0; }}
-      }}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="6" fill="{t['surface']}" stroke="{t['hairline']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="7" fill="{t['surface']}" stroke="{t['hairline']}" stroke-width="1"/>
   <g clip-path="url(#clip-{kind}-{theme_name})">
-    <rect class="sheen" x="0" y="0" width="44" height="{h}" fill="url(#sheen-{kind}-{theme_name})" transform="skewX(-18)"/>
+    <g>
+      <rect x="0" y="0" width="48" height="{h}" fill="url(#sheen-{kind}-{theme_name})" transform="skewX(-18)"/>
+      <animateTransform attributeName="transform" type="translate" values="-70 0;{w + 40} 0;{w + 40} 0" keyTimes="0;0.34;1" dur="5.2s" begin="{begin}" repeatCount="indefinite"/>
+    </g>
   </g>
   {icon_markup}
-  <text x="33" y="20" class="mono" font-size="11.5" font-weight="400" fill="{t['text_primary']}">{html.escape(label)}</text>
+  <text x="36" y="22" class="mono" font-size="12" font-weight="400" fill="{t['text_primary']}">{html.escape(label)}</text>
   {viz_markup}
 </svg>
 '''
@@ -748,7 +706,7 @@ def build_market_chip(theme_name: str, font_css: str, kind: str) -> str:
 
 def build_chip(theme_name: str, font_css: str, icon_name: str, label: str, width: int, is_primary: bool) -> str:
     t = THEMES[theme_name]
-    h = 32
+    h = 36
     icon_color = t["accent"] if is_primary else t["text_muted"]
     text_color = t["text_primary"] if is_primary else t["text_secondary"]
     border_color = t["accent_border"] if is_primary else t["hairline"]
@@ -759,9 +717,9 @@ def build_chip(theme_name: str, font_css: str, icon_name: str, label: str, width
       .mono {{ font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }}
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{h - 1}" rx="6" fill="{t['surface']}" stroke="{border_color}" stroke-width="1"/>
-  {icon_svg(icon_name, 11, 9, 14, icon_color, 1.5)}
-  <text x="33" y="20" class="mono" font-size="11.5" font-weight="400" fill="{text_color}">{html.escape(label)}</text>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{h - 1}" rx="7" fill="{t['surface']}" stroke="{border_color}" stroke-width="1"/>
+  {icon_svg(icon_name, 11, 10, 16, icon_color, 1.6)}
+  <text x="35" y="22" class="mono" font-size="12" font-weight="400" fill="{text_color}">{html.escape(label)}</text>
 </svg>
 '''
 
