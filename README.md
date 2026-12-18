@@ -24,6 +24,28 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/chip-country-light.svg">
     <img alt="Vietnam · Since 2017" src="./assets/chip-country-dark.svg" height="32">
   </picture>
+  <br>
+  <a href="https://mempool.space/testnet4/address/tb1q9x7k4m2v8p0r6w3n5z8c2y4h7j9l0s5d3f8a2e">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-btc-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/chip-btc-light.svg">
+      <img alt="BTC Nam" src="./assets/chip-btc-dark.svg" height="32">
+    </picture>
+  </a>&nbsp;
+  <a href="https://litecoinspace.org/testnet/address/tltc1q4n8v2x6m9p3k7r5w0z2c8y4h6j1l9s3d7f5a">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-ltc-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/chip-ltc-light.svg">
+      <img alt="LTC Nam" src="./assets/chip-ltc-dark.svg" height="32">
+    </picture>
+  </a>&nbsp;
+  <a href="https://www.tradingview.com/u/nam7120/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/chip-trading-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/chip-trading-light.svg">
+      <img alt="Trading Nam" src="./assets/chip-trading-dark.svg" height="32">
+    </picture>
+  </a>
 </p>
 
 <p align="left">

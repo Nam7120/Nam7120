@@ -73,6 +73,33 @@ LUCIDE_ICONS = {
         'C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>'
         '<circle cx="12" cy="10" r="3"/>'
     ),
+    "chart-candlestick": (
+        '<path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/>'
+        '<path d="M9 15v2"/><path d="M17 3v2"/>'
+        '<rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/>'
+        '<path d="M3 3v16a2 2 0 0 0 2 2h16"/>'
+    ),
+}
+
+# Authentic monochrome filled brand marks (Simple Icons, 24x24 viewBox)
+BRAND_ICONS = {
+    "bitcoin": (
+        '<path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 '
+        '1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-'
+        '.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-'
+        '1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.'
+        '63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.'
+        '93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 '
+        '3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-'
+        '.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.'
+        '55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/>'
+    ),
+    "litecoin": (
+        '<path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-'
+        '2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-'
+        '.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 '
+        '2.4219-8.1798a.4557.4557 0 01.4375-.334Z"/>'
+    ),
 }
 
 THEMES = {
@@ -96,6 +123,10 @@ THEMES = {
         "bar_sys": "#c8d0df",
         "bar_gfx": "#6d7184",
         "bar_ai": "#c89b6e",
+        "mkt_btc": "#c89b6e",
+        "mkt_ltc": "#8e9bb5",
+        "mkt_trade": "#5ea98b",
+        "sheen": "rgba(238, 240, 245, 0.09)",
     },
     "light": {
         "surface": "#f8f9fb",
@@ -117,6 +148,10 @@ THEMES = {
         "bar_sys": "#334155",
         "bar_gfx": "#6d7184",
         "bar_ai": "#8f6236",
+        "mkt_btc": "#8f6236",
+        "mkt_ltc": "#52607a",
+        "mkt_trade": "#2f7a5c",
+        "sheen": "rgba(17, 24, 39, 0.05)",
     },
 }
 
@@ -203,9 +238,15 @@ CHIPS = [
 
 
 def fetch_bytes(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return resp.read()
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Failed fetching {url}: {last_err}")
 
 
 def fetch_subset_font_css(family_query: str, family_name: str, weight: int, text: str) -> str:
@@ -584,6 +625,127 @@ def build_stack(theme_name: str, font_css: str) -> str:
 '''
 
 
+def brand_icon_svg(name: str, x: float, y: float, size: float, fill: str) -> str:
+    scale = size / 24.0
+    return f'<g transform="translate({x},{y}) scale({scale:.4f})" fill="{fill}">{BRAND_ICONS[name]}</g>'
+
+
+def build_market_chip(theme_name: str, font_css: str, kind: str) -> str:
+    """Build a restrained, CSS-animated market telemetry chip (BTC Nam / LTC Nam / Trading Nam)."""
+    t = THEMES[theme_name]
+    h = 32
+    if kind == "btc":
+        w, label, color, delay = 148, "BTC Nam", t["mkt_btc"], "0s"
+        icon_markup = brand_icon_svg("bitcoin", 11, 9, 14, color)
+        # Micro-sparkline on right (x=96..134)
+        spark_d = "M96 20 L103 18 L108 21 L115 14 L121 16 L128 11 L134 12"
+        viz_markup = f'''
+  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="spark" d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="dot" cx="134" cy="12" r="2" fill="{color}"/>'''
+    elif kind == "ltc":
+        w, label, color, delay = 148, "LTC Nam", t["mkt_ltc"], "1.1s"
+        icon_markup = brand_icon_svg("litecoin", 11, 9, 14, color)
+        spark_d = "M96 19 L102 15 L109 17 L116 15 L122 12 L128 14 L134 11"
+        viz_markup = f'''
+  <path d="{spark_d}" fill="none" stroke="{t['hairline']}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="spark" d="{spark_d}" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="dot" cx="134" cy="11" r="2" fill="{color}"/>'''
+    else:
+        w, label, color, delay = 176, "Trading Nam", t["mkt_trade"], "2.2s"
+        icon_markup = icon_svg("chart-candlestick", 11, 9, 14, color, 1.5)
+        # 5 miniature architectural candlesticks on right (x=124..162)
+        viz_markup = f'''
+  <g class="candles" stroke-linecap="round">
+    <g class="c1">
+      <line x1="126" y1="12" x2="126" y2="22" stroke="{t['text_muted']}" stroke-width="1"/>
+      <rect x="124.5" y="14.5" width="3" height="5" rx="0.75" fill="{t['text_muted']}"/>
+    </g>
+    <g class="c2">
+      <line x1="134" y1="10" x2="134" y2="21" stroke="{color}" stroke-width="1"/>
+      <rect x="132.5" y="12.5" width="3" height="6" rx="0.75" fill="{color}"/>
+    </g>
+    <g class="c3">
+      <line x1="142" y1="13" x2="142" y2="22" stroke="{t['text_muted']}" stroke-width="1"/>
+      <rect x="140.5" y="15" width="3" height="4.5" rx="0.75" fill="{t['text_muted']}"/>
+    </g>
+    <g class="c4">
+      <line x1="150" y1="9" x2="150" y2="20" stroke="{color}" stroke-width="1"/>
+      <rect x="148.5" y="11" width="3" height="6.5" rx="0.75" fill="{color}"/>
+    </g>
+    <g class="c5">
+      <line x1="158" y1="8" x2="158" y2="18" stroke="{color}" stroke-width="1"/>
+      <rect x="156.5" y="10" width="3" height="5.5" rx="0.75" fill="{color}"/>
+    </g>
+  </g>'''
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
+  <defs>
+    <clipPath id="clip-{kind}-{theme_name}">
+      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="5"/>
+    </clipPath>
+    <linearGradient id="sheen-{kind}-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['sheen']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['sheen']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t['sheen']}" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      {font_css}
+      .mono {{ font-family: 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }}
+      .sheen {{
+        animation: sweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) {delay} infinite;
+      }}
+      .spark {{
+        stroke-dasharray: 56;
+        stroke-dashoffset: 56;
+        animation: draw 4.8s cubic-bezier(0.22, 1, 0.36, 1) {delay} infinite;
+      }}
+      .dot {{
+        animation: pulse 4.8s ease-in-out {delay} infinite;
+      }}
+      .c1 {{ animation: bob 4.2s ease-in-out 0.0s infinite; }}
+      .c2 {{ animation: bob 4.2s ease-in-out 0.5s infinite; }}
+      .c3 {{ animation: bob 4.2s ease-in-out 1.0s infinite; }}
+      .c4 {{ animation: bob 4.2s ease-in-out 1.5s infinite; }}
+      .c5 {{ animation: bob 4.2s ease-in-out 2.0s infinite; }}
+      @keyframes sweep {{
+        0%, 62% {{ transform: translateX(-60px); opacity: 0; }}
+        70% {{ opacity: 1; }}
+        92% {{ transform: translateX({w + 40}px); opacity: 1; }}
+        100% {{ transform: translateX({w + 40}px); opacity: 0; }}
+      }}
+      @keyframes draw {{
+        0% {{ stroke-dashoffset: 56; opacity: 0.25; }}
+        42%, 82% {{ stroke-dashoffset: 0; opacity: 1; }}
+        100% {{ stroke-dashoffset: 0; opacity: 0.35; }}
+      }}
+      @keyframes pulse {{
+        0%, 35% {{ opacity: 0.25; }}
+        50%, 80% {{ opacity: 1; }}
+        100% {{ opacity: 0.25; }}
+      }}
+      @keyframes bob {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-1.4px); }}
+      }}
+      @media (prefers-reduced-motion: reduce) {{
+        .sheen, .spark, .dot, .c1, .c2, .c3, .c4, .c5 {{ animation: none; stroke-dashoffset: 0; opacity: 1; }}
+        .sheen {{ opacity: 0; }}
+      }}
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="6" fill="{t['surface']}" stroke="{t['hairline']}" stroke-width="1"/>
+  <g clip-path="url(#clip-{kind}-{theme_name})">
+    <rect class="sheen" x="0" y="0" width="44" height="{h}" fill="url(#sheen-{kind}-{theme_name})" transform="skewX(-18)"/>
+  </g>
+  {icon_markup}
+  <text x="33" y="20" class="mono" font-size="11.5" font-weight="400" fill="{t['text_primary']}">{html.escape(label)}</text>
+  {viz_markup}
+</svg>
+'''
+
+
 def build_chip(theme_name: str, font_css: str, icon_name: str, label: str, width: int, is_primary: bool) -> str:
     t = THEMES[theme_name]
     h = 32
@@ -628,6 +790,7 @@ def main() -> None:
         + "".join("".join(ls) for _, ls in LANG_TIERS)
         + "".join(c + v for c, v in RUNTIME_ROWS)
         + "".join(lbl for _, _, lbl, _, _ in CHIPS)
+        + "BTC Nam LTC Nam Trading Nam"
     )
     mono_500_chars = "Vietnam16R-01R-02Stochastic Ray2-Bit KV Quant0102030405"
 
@@ -650,6 +813,11 @@ def main() -> None:
         for slug, icon, label, width, is_primary in CHIPS:
             (ASSETS / f"{slug}-{theme}.svg").write_text(
                 build_chip(theme, css_mono_400, icon, label, width, is_primary),
+                encoding="utf-8",
+            )
+        for kind in ("btc", "ltc", "trading"):
+            (ASSETS / f"chip-{kind}-{theme}.svg").write_text(
+                build_market_chip(theme, css_mono_400, kind),
                 encoding="utf-8",
             )
 
