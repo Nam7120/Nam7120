@@ -1,0 +1,100 @@
+{
+  "username": "Nam7120",
+  "headerName": "NAM7120",
+  "role": "Systems, real-time graphics & AI operations",
+  "location": "District 1, HCMC, Vietnam",
+  "locationUrl": "https://www.google.com/maps/search/?api=1&query=District+1,+Ho+Chi+Minh+City,+Vietnam",
+  "avatar": "profile/avatar.png",
+  "about": [
+    {
+      "date": "2026-12",
+      "message": "research: sorting-free ray-traced 3DGS & disaggregated LLM serving"
+    },
+    {
+      "date": "2025-09",
+      "message": "ops: multi-agent routing, eval harnesses & local inference pipelines"
+    },
+    {
+      "date": "2023-04",
+      "message": "gfx: Vulkan/DX12 render graphs, RDG profiling & shader tooling"
+    },
+    {
+      "date": "2017-01",
+      "message": "init: systems architecture, early-era Discord & cross-domain IT"
+    }
+  ],
+  "stack": [
+    { "name": "C", "icon": "siC" },
+    { "name": "C++", "icon": "siCplusplus" },
+    { "name": "Rust", "icon": "siRust" },
+    { "name": "Go", "icon": "siGo" },
+    { "name": "C#", "icon": "custom:csharp" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "GLSL", "icon": "custom:shader" },
+    { "name": "HLSL", "icon": "custom:hlsl" },
+    { "name": "Bash", "icon": "siGnubash" },
+    { "name": "PowerShell", "icon": "custom:shell" },
+    { "name": "Lua", "icon": "siLua" },
+    { "name": "SQL", "icon": "custom:sql" },
+    { "name": "HTML", "icon": "siHtml5" },
+    { "name": "CSS", "icon": "siCss" }
+  ],
+  "projects": [
+    {
+      "name": "Unreal Engine 5",
+      "link": "https://github.com/EpicGames/UnrealEngine",
+      "description": "RDG pass profiling, PSO pre-caching & GPU-driven culling.",
+      "language": "C++",
+      "tags": ["RDG", "HLSL", "DX12"]
+    },
+    {
+      "name": "Godot Engine",
+      "link": "https://github.com/godotengine/godot",
+      "description": "RenderingDevice compute shaders & GDExtension bindings.",
+      "language": "C++",
+      "tags": ["Vulkan", "GLSL", "GDExt"]
+    },
+    {
+      "name": "vLLM",
+      "link": "https://github.com/vllm-project/vllm",
+      "description": "PagedAttention block memory, KV quant & multi-model routing.",
+      "language": "Python",
+      "tags": ["CUDA", "AWQ", "MLSys"]
+    },
+    {
+      "name": "Bevy & wgpu",
+      "link": "https://github.com/bevyengine/bevy",
+      "description": "Archetype ECS layouts & portable WebGPU compute passes.",
+      "language": "Rust",
+      "tags": ["ECS", "WGSL", "SPIR-V"]
+    }
+  ],
+  "links": [
+    {
+      "label": "BTC Nam",
+      "sub": "testnet4",
+      "url": "https://mempool.space/testnet4/address/tb1q9x7k4m2v8p0r6w3n5z8c2y4h7j9l0s5d3f8a2e",
+      "icon": "siBitcoin"
+    },
+    {
+      "label": "LTC Nam",
+      "sub": "testnet",
+      "url": "https://litecoinspace.org/testnet/address/tltc1q4n8v2x6m9p3k7r5w0z2c8y4h6j1l9s3d7f5a",
+      "icon": "siLitecoin"
+    },
+    {
+      "label": "Trading Nam",
+      "sub": "tradingview",
+      "url": "https://www.tradingview.com/u/nam7120/",
+      "icon": "siTradingview"
+    },
+    {
+      "label": "Email",
+      "sub": "nam7120.dev",
+      "url": "mailto:nam7120.dev@gmail.com",
+      "icon": "custom:mail"
+    }
+  ]
+}
